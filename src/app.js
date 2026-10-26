@@ -28,3 +28,4 @@ if (require.main === module) {
     console.log(`[Campus ClaimGuard] Server running on port ${PORT}`);
   });
 }
+//Verified for week 8 presentation
