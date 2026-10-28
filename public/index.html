@@ -1,140 +1,255 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus ClaimGuard - Secure Lost & Found Platform</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus ClaimGuard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Roboto', sans-serif; background-color: #0f172a; color: #f8fafc; }
+    .heading-font { font-family: 'Google Sans', sans-serif; }
+  </style>
 </head>
-<body class="bg-slate-900 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col">
 
-    <!-- DEMO CONTROLLER BAR -->
-    <header class="bg-slate-950 border-b border-slate-800 px-6 py-3 flex items-center justify-between sticky top-0 z-50">
-        <div class="flex items-center space-x-3">
-            <div class="bg-blue-600 p-2 rounded-lg text-white font-bold text-sm">
-                <i class="fa-solid fa-shield-halved"></i>
+  <!-- Top Navigation Bar -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Brand Logo & Name -->
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+          </svg>
+        </div>
+        <div>
+          <span class="heading-font font-bold text-lg text-white tracking-wide">Campus ClaimGuard</span>
+          <span class="text-xs text-slate-400 block -mt-1">USIU Property Recovery</span>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs (Top Right) -->
+      <nav class="flex items-center space-x-2 bg-slate-800/60 p-1 rounded-full border border-slate-700/50">
+        <button id="nav-student" onclick="switchTab('student')" class="px-4 py-1.5 rounded-full text-sm font-medium transition bg-blue-600 text-white shadow-sm">Browse Items</button>
+        <button id="nav-report" onclick="switchTab('report')" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition">Report Item</button>
+        <button id="nav-admin" onclick="switchTab('admin')" class="px-4 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition flex items-center space-x-2">
+          <span>Admin Queue</span>
+          <span class="bg-amber-500/20 text-amber-300 text-xs px-2 py-0.5 rounded-full border border-amber-500/30">3</span>
+        </button>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- Main Content Body -->
+  <main class="max-w-7xl mx-auto px-6 py-8 flex-1 w-full space-y-6">
+
+    <!-- VIEW 1: BROWSE ITEMS -->
+    <section id="view-student" class="space-y-6">
+      
+      <!-- Search & Filter Controls -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 bg-slate-900 border border-slate-800 p-4 rounded-2xl">
+        <div class="relative w-full md:w-96">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+          <input type="text" placeholder="Search lost items (e.g., MacBook, keys, student ID)..." class="w-full pl-10 pr-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-blue-500 transition">
+        </div>
+        <div class="flex items-center space-x-3 w-full md:w-auto">
+          <select class="bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-300 px-4 py-2 focus:outline-none focus:border-blue-500">
+            <option>All Locations</option>
+            <option>USIU Library</option>
+            <option>Science Center</option>
+            <option>Freida Brown Student Center</option>
+          </select>
+          <select class="bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-300 px-4 py-2 focus:outline-none focus:border-blue-500">
+            <option>All Categories</option>
+            <option>Electronics</option>
+            <option>Keys & Cards</option>
+            <option>Stationary</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Item Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Item 1: MacBook -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition flex flex-col">
+          <div class="h-48 bg-slate-950 overflow-hidden relative border-b border-slate-800">
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80" alt="MacBook Pro" class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500">
+            <span class="absolute top-3 right-3 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-md text-xs px-2.5 py-1 rounded-full font-medium shadow">Available</span>
+          </div>
+          <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs text-blue-400 font-medium">Electronics</span><span class="text-xs text-slate-500">Today, 10:45 AM</span></div>
+              <h3 class="heading-font font-bold text-lg text-slate-100">MacBook Pro 14" (Space Gray)</h3>
+              <p class="text-slate-400 text-sm">Found on 2nd floor quiet study area near the corner windows.</p>
             </div>
-            <div>
-                <h1 class="text-sm font-bold text-white tracking-wide">Campus ClaimGuard <span class="text-xs px-2 py-0.5 rounded bg-blue-900 text-blue-300 font-normal ml-2">REST API Live</span></h1>
-                <p class="text-xs text-slate-400">SWE3020 Full-Stack Integration</p>
+            <div class="pt-3 flex items-center justify-between border-t border-slate-800">
+              <span class="text-xs text-slate-400">Location: <strong>USIU Library</strong></span>
+              <button class="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-medium transition shadow">Claim Item</button>
             </div>
+          </div>
         </div>
 
-        <div class="flex items-center space-x-2">
-            <button onclick="switchView('dashboard')" id="btn-dashboard" class="px-3 py-1.5 text-xs font-medium rounded bg-blue-600 text-white transition">Student Portal</button>
-            <button onclick="switchView('report')" id="btn-report" class="px-3 py-1.5 text-xs font-medium rounded bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Report Item</button>
-            <button onclick="switchView('browse')" id="btn-browse" class="px-3 py-1.5 text-xs font-medium rounded bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Browse Items</button>
-            <button onclick="switchView('claims')" id="btn-claims" class="px-3 py-1.5 text-xs font-medium rounded bg-slate-800 text-slate-300 hover:bg-slate-700 transition">Admin Queue</button>
-        </div>
-    </header>
-
-    <main class="flex-1 flex flex-col">
-        <!-- VIEW 1: DASHBOARD -->
-        <div id="view-dashboard" class="flex-1 p-6 md:p-8">
-            <div class="max-w-6xl mx-auto space-y-6">
-                <div class="flex justify-between items-center border-b border-slate-800 pb-4">
-                    <div>
-                        <span class="text-xs text-blue-400 font-semibold uppercase">Live System Overview</span>
-                        <h2 class="text-2xl font-bold text-white">Student Dashboard</h2>
-                    </div>
-                    <div id="system-status" class="text-xs px-3 py-1 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800">
-                        API Connected (Port 3000)
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <p class="text-xs text-slate-400">Total Reported Items</p>
-                        <h3 id="stat-total-items" class="text-2xl font-bold text-white mt-1">--</h3>
-                    </div>
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <p class="text-xs text-slate-400">Last Query Response Time</p>
-                        <h3 id="stat-latency" class="text-2xl font-bold text-emerald-400 mt-1">-- ms</h3>
-                    </div>
-                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800">
-                        <p class="text-xs text-slate-400">Pending Safety Claims</p>
-                        <h3 id="stat-pending-claims" class="text-2xl font-bold text-amber-400 mt-1">--</h3>
-                    </div>
-                </div>
-
-                <div class="bg-slate-950 p-6 rounded-xl border border-slate-800">
-                    <h3 class="text-sm font-semibold text-white mb-4">Recent Item Feed (Fetched from API)</h3>
-                    <div id="dashboard-items-feed" class="space-y-3">
-                        <p class="text-xs text-slate-500">Loading catalog from backend...</p>
-                    </div>
-                </div>
+        <!-- Item 2: Keycard -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition flex flex-col">
+          <div class="h-48 bg-slate-950 overflow-hidden relative border-b border-slate-800">
+            <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&auto=format&fit=crop&q=80" alt="Keycard/ID" class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500">
+            <span class="absolute top-3 right-3 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 backdrop-blur-md text-xs px-2.5 py-1 rounded-full font-medium shadow">Available</span>
+          </div>
+          <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs text-blue-400 font-medium">Keys & Cards</span><span class="text-xs text-slate-500">Yesterday</span></div>
+              <h3 class="heading-font font-bold text-lg text-slate-100">Building Access Keycard</h3>
+              <p class="text-slate-400 text-sm">Recovered near the main entrance turnstiles.</p>
             </div>
-        </div>
-
-        <!-- VIEW 2: REPORT ITEM -->
-        <div id="view-report" class="hidden flex-1 p-6 md:p-8">
-            <div class="max-w-2xl mx-auto bg-slate-950 p-6 rounded-xl border border-slate-800 space-y-4">
-                <h2 class="text-xl font-bold text-white">Report Lost / Found Item</h2>
-                <p class="text-xs text-slate-400">Submits data directly to <code class="text-blue-400">POST /api/items</code> with 5MB upload validation.</p>
-
-                <form id="report-form" class="space-y-4">
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Item Title *</label>
-                        <input type="text" id="report-title" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
-                    </div>
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">Category *</label>
-                            <select id="report-category" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
-                                <option value="Electronics">Electronics</option>
-                                <option value="Keys & access">Keys & access</option>
-                                <option value="Bags">Bags</option>
-                                <option value="Books & notes">Books & notes</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs text-slate-300 mb-1">Campus Location *</label>
-                            <input type="text" id="report-location" required placeholder="e.g. Science Library" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Public Description *</label>
-                        <textarea id="report-desc" required class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white h-20"></textarea>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-slate-300 mb-1">Hidden Verification Trait (Encrypted at Rest)</label>
-                        <input type="text" id="report-trait" placeholder="e.g. Serial number or unique mark" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white">
-                    </div>
-                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-500 py-2.5 rounded-lg text-xs font-semibold text-white">Submit to Backend API</button>
-                </form>
+            <div class="pt-3 flex items-center justify-between border-t border-slate-800">
+              <span class="text-xs text-slate-400">Location: <strong>Science Center</strong></span>
+              <button class="px-4 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-medium transition shadow">Claim Item</button>
             </div>
+          </div>
         </div>
 
-        <!-- VIEW 3: BROWSE ITEMS -->
-        <div id="view-browse" class="hidden flex-1 p-6 md:p-8">
-            <div class="max-w-6xl mx-auto space-y-4">
-                <div class="flex justify-between items-center">
-                    <h2 class="text-xl font-bold text-white">Browse Found Items</h2>
-                    <div class="flex space-x-2">
-                        <input type="text" id="browse-search" placeholder="Filter API catalog..." class="bg-slate-950 border border-slate-800 text-xs px-3 py-2 rounded-lg text-white">
-                        <button onclick="fetchBrowseCatalog()" class="bg-blue-600 px-4 py-2 rounded-lg text-xs text-white font-medium">Search</button>
-                    </div>
-                </div>
-
-                <div id="browse-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <!-- Dynamic API cards -->
-                </div>
+        <!-- Item 3: Textbook -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden hover:border-slate-700 transition flex flex-col">
+          <div class="h-48 bg-slate-950 overflow-hidden relative border-b border-slate-800">
+            <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80" alt="Textbook" class="w-full h-full object-cover opacity-90 hover:scale-105 transition duration-500">
+            <span class="absolute top-3 right-3 bg-amber-500/20 text-amber-300 border border-amber-500/30 backdrop-blur-md text-xs px-2.5 py-1 rounded-full font-medium shadow">Pending Claim</span>
+          </div>
+          <div class="p-5 space-y-3 flex-1 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between"><span class="text-xs text-blue-400 font-medium">Books & Stationary</span><span class="text-xs text-slate-500">2 days ago</span></div>
+              <h3 class="heading-font font-bold text-lg text-slate-100">Engineering Mathematics Textbook</h3>
+              <p class="text-slate-400 text-sm">Left on a desk in Lecture Hall 3.</p>
             </div>
-        </div>
-
-        <!-- VIEW 4: ADMIN CLAIMS QUEUE -->
-        <div id="view-claims" class="hidden flex-1 p-6 md:p-8">
-            <div class="max-w-4xl mx-auto space-y-4">
-                <h2 class="text-xl font-bold text-white">Admin Claims Review Queue</h2>
-                <p class="text-xs text-slate-400">Fetched from <code class="text-amber-400">GET /api/claims</code> (Admin role restricted)</p>
-                <div id="claims-list" class="space-y-3">
-                    <!-- Dynamic claim items -->
-                </div>
+            <div class="pt-3 flex items-center justify-between border-t border-slate-800">
+              <span class="text-xs text-slate-400">Location: <strong>Freida Brown Student Center</strong></span>
+              <button class="px-4 py-1.5 bg-slate-800 text-slate-400 rounded-lg text-xs font-medium cursor-not-allowed" disabled>In Review</button>
             </div>
+          </div>
         </div>
-    </main>
 
-    <script src="/js/app.js"></script>
+      </div>
+    </section>
+
+    <!-- VIEW 2: REPORT ITEM FORM -->
+    <section id="view-report" class="hidden max-w-2xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-8 space-y-6">
+      <div>
+        <h2 class="heading-font text-2xl font-bold text-white">Report Found Item</h2>
+        <p class="text-slate-400 text-sm">Log a recovered USIU campus item securely into the system registry.</p>
+      </div>
+      <form class="space-y-4" onsubmit="event.preventDefault(); alert('Item successfully registered into secure queue!'); switchTab('student');">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Item Title / Name</label>
+          <input type="text" required placeholder="e.g., Apple AirPods Pro" class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Category</label>
+            <select class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+              <option>Electronics</option>
+              <option>Keys & Cards</option>
+              <option>Clothing & Accessories</option>
+              <option>Books & Stationary</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Location Found</label>
+            <select class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+              <option>USIU Library</option>
+              <option>Science Center</option>
+              <option>Freida Brown Student Center</option>
+              <option>Administration Block</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Detailed Description & Secure Traits</label>
+          <textarea rows="3" placeholder="Describe unique identifying markers..." class="w-full px-4 py-2 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-200 focus:outline-none focus:border-blue-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-medium text-sm transition shadow-lg shadow-blue-500/20">Submit to Registry</button>
+      </form>
+    </section>
+
+    <!-- VIEW 3: ADMIN QUEUE -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="heading-font text-2xl font-bold text-white">Administrative Review Queue</h2>
+          <p class="text-slate-400 text-sm">Review incoming USIU student ownership verification claims.</p>
+        </div>
+        <span class="bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs px-3 py-1.5 rounded-xl font-medium">3 Pending Claims</span>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400 text-xs uppercase tracking-wider bg-slate-900/50">
+              <th class="p-4">Claimant</th>
+              <th class="p-4">Item Requested</th>
+              <th class="p-4">Security Answer Match</th>
+              <th class="p-4 text-right">Actions</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800 text-slate-300">
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="p-4 font-medium text-white">alex.jones@usiu.ac.ke</td>
+              <td class="p-4">MacBook Pro 14" (Space Gray)</td>
+              <td class="p-4"><span class="text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded text-xs border border-emerald-500/20">Verified (AES-256)</span></td>
+              <td class="p-4 text-right space-x-2">
+                <button onclick="alert('Claim Approved! Notification sent to student.')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-medium transition">Approve</button>
+                <button onclick="alert('Claim Rejected.')" class="px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 rounded-lg text-xs font-medium transition">Reject</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-slate-800/40 transition">
+              <td class="p-4 font-medium text-white">sarah.m@usiu.ac.ke</td>
+              <td class="p-4">Building Access Keycard</td>
+              <td class="p-4"><span class="text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded text-xs border border-emerald-500/20">Verified (AES-256)</span></td>
+              <td class="p-4 text-right space-x-2">
+                <button onclick="alert('Claim Approved!')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-medium transition">Approve</button>
+                <button onclick="alert('Claim Rejected.')" class="px-3 py-1.5 bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/30 rounded-lg text-xs font-medium transition">Reject</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+    Campus ClaimGuard &bull; USIU Secure Asset Recovery System
+  </footer>
+
+  <!-- Tab Switching Script -->
+  <script>
+    function switchTab(tab) {
+      document.getElementById('view-student').classList.add('hidden');
+      document.getElementById('view-report').classList.add('hidden');
+      document.getElementById('view-admin').classList.add('hidden');
+
+      document.getElementById('nav-student').className = 'px-4 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition';
+      document.getElementById('nav-report').className = 'px-4 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition';
+      document.getElementById('nav-admin').className = 'px-4 py-1.5 rounded-full text-sm font-medium text-slate-300 hover:text-white transition flex items-center space-x-2';
+
+      if (tab === 'student') {
+        document.getElementById('view-student').classList.remove('hidden');
+        document.getElementById('nav-student').className = 'px-4 py-1.5 rounded-full text-sm font-medium transition bg-blue-600 text-white shadow-sm';
+      } else if (tab === 'report') {
+        document.getElementById('view-report').classList.remove('hidden');
+        document.getElementById('nav-report').className = 'px-4 py-1.5 rounded-full text-sm font-medium transition bg-blue-600 text-white shadow-sm';
+      } else if (tab === 'admin') {
+        document.getElementById('view-admin').classList.remove('hidden');
+        document.getElementById('nav-admin').className = 'px-4 py-1.5 rounded-full text-sm font-medium transition bg-blue-600 text-white shadow-sm flex items-center space-x-2';
+      }
+    }
+  </script>
+
 </body>
 </html>
