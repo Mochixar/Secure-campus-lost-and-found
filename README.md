@@ -16,7 +16,6 @@ Full-stack campus lost-and-found tracking system with claim verification, built 
 
 ## Local Setup
 1. Install dependencies:
-   ```bash
    npm ci
 2. Run tests and coverage:
    npm test
